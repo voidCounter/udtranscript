@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Udemy Transcript Copier",
+  "version": "1.0.0",
+  "description": "Adds a Copy button to the Udemy transcript tab to copy the full transcript.",
+  "permissions": ["clipboardWrite"],
+  "content_scripts": [
+    {
+      "matches": ["*://www.udemy.com/course/*/learn/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "udt-transcript-copier@local",
+      "strict_min_version": "109.0"
+    }
+  }
+}
